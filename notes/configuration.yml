@@ -1,7 +1,29 @@
-imap_oauth2:
-  auth_method: xoauth2
-  provider: microsoft
-  tenant_id: TENANT_ID
-  client_id: CLIENT_ID
-  client_secret: CLIENT_SECRET
-  username: user@domain.pl
+# Copy the relevant values into config/configuration.yml.
+# See ../README.md for the complete Gmail and Microsoft examples.
+
+default:
+  email_delivery:
+    delivery_method: :smtp
+    smtp_settings:
+      address: smtp.gmail.com
+      port: 587
+      domain: smtp.gmail.com
+      enable_starttls_auto: true
+      authentication: :xoauth2
+      user_name: redmine@example.com
+      password: "__OAUTH2__"
+
+  mail_oauth2:
+    provider: google
+    client_id: "GOOGLE_CLIENT_ID"
+    client_secret: "GOOGLE_CLIENT_SECRET"
+    refresh_token: "GOOGLE_REFRESH_TOKEN"
+
+  # For incoming email, configure this separately if its provider or mailbox
+  # differs from SMTP. The password passed to Redmine's receive task is
+  # "__OAUTH2__".
+  # imap_oauth2:
+  #   provider: google
+  #   client_id: "GOOGLE_CLIENT_ID"
+  #   client_secret: "GOOGLE_CLIENT_SECRET"
+  #   refresh_token: "GOOGLE_REFRESH_TOKEN"
